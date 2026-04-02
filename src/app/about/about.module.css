@@ -1,0 +1,103 @@
+.about__hero {
+    padding: var(--space-20) 0 var(--space-12);
+    text-align: center;
+}
+
+.about__heroContainer {
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.about__heroTitle {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-extrabold);
+    margin-bottom: var(--space-6);
+}
+
+.about__heroSubtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-gray-500);
+    line-height: var(--line-height-relaxed);
+    max-width: var(--max-width-narrow);
+    margin: 0 auto;
+}
+
+/* ---- Heart Section ---- */
+.about__heart {
+    padding: var(--space-16) 0;
+    background-color: var(--color-white);
+}
+
+.about__heartContainer {
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+}
+
+.about__heartImageWrapper {
+    flex: 1;
+    width: 100%;
+}
+
+.about__heartImage {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-xl);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    object-fit: cover;
+    display: block;
+}
+
+.about__heartContent {
+    flex: 1;
+    text-align: left;
+}
+
+.about__heartTitle {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-8);
+    color: var(--color-dark);
+}
+
+.about__heartText {
+    font-size: var(--font-size-lg);
+    color: var(--color-gray-600);
+    line-height: 1.8;
+    margin-bottom: var(--space-6);
+}
+
+.about__heartText:last-child {
+    margin-bottom: 0;
+}
+
+
+@media (max-width: 1024px) {
+    .about__heartContainer {
+        gap: var(--space-10);
+    }
+}
+
+@media (max-width: 768px) {
+    .about__heroTitle {
+        font-size: var(--font-size-3xl);
+    }
+
+    .about__heartContainer {
+        flex-direction: column;
+        gap: var(--space-10);
+        text-align: center;
+    }
+
+    .about__heartContent {
+        text-align: center;
+    }
+
+    .about__teamGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,160 @@
+.enrollment__steps {
+    padding: var(--space-20) 0 var(--space-12);
+}
+
+.enrollment__stepsContainer {
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.enrollment__stepsTitle {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    margin-bottom: var(--space-12);
+}
+
+.enrollment__stepsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+}
+
+.enrollment__step {
+    text-align: center;
+    padding: var(--space-6);
+}
+
+.enrollment__stepNumber {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin: 0 auto var(--space-4);
+}
+
+.enrollment__stepTitle {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-2);
+}
+
+.enrollment__stepText {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    line-height: var(--line-height-relaxed);
+}
+
+/* ---- Form Section ---- */
+.enrollment__formSection {
+    padding: 0 0 var(--space-20);
+}
+
+.enrollment__formContainer {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.enrollment__formTitle {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-extrabold);
+    text-align: center;
+    margin-bottom: var(--space-2);
+}
+
+.enrollment__formNote {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-500);
+    margin-bottom: var(--space-8);
+}
+
+.enrollment__form {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--space-10);
+    border: 1px solid rgba(11, 13, 24, 0.06);
+}
+
+.enrollment__formGroup {
+    margin-bottom: var(--space-6);
+}
+
+.enrollment__label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-dark);
+    margin-bottom: var(--space-2);
+}
+
+.enrollment__input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-base);
+    color: var(--color-dark);
+    background-color: var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-md);
+    transition: border-color var(--transition-fast);
+    min-height: 44px;
+}
+
+.enrollment__input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(216, 82, 18, 0.1);
+}
+
+.enrollment__error {
+    font-size: var(--font-size-xs);
+    color: #dc2626;
+    margin-top: var(--space-1);
+}
+
+.enrollment__honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+.enrollment__success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    padding: var(--space-4);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    margin-top: var(--space-4);
+}
+
+.enrollment__errorMessage {
+    background-color: #fef2f2;
+    color: #991b1b;
+    padding: var(--space-4);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    margin-top: var(--space-4);
+}
+
+@media (max-width: 768px) {
+    .enrollment__stepsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .enrollment__form {
+        padding: var(--space-6);
+    }
+}

@@ -1,141 +1,296 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+.hero {
+  position: relative;
+  padding: var(--space-16) 0;
+  min-height: 70vh;
   display: flex;
-  min-height: 100vh;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  overflow: hidden;
+  background-color: #f2f2f2;
+  color: var(--color-dark);
 }
 
-.main {
+.hero__container {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  position: relative;
+  z-index: 1;
+}
+
+.hero__content {
+  max-width: 700px;
+}
+
+.hero__title {
+  font-size: var(--font-size-6xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-6);
+}
+
+.hero__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-gray-600);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-8);
+  max-width: 560px;
+}
+
+.hero__actions {
   display: flex;
-  min-height: 100vh;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* ---- Welcome Section ---- */
+.welcome {
+  padding: var(--space-24) 0;
+  background-color: var(--color-white);
+}
+
+.welcome__container {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.welcome__imageWrapper {
+  flex: 1;
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.welcome__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-xl);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+  display: block;
+}
+
+.welcome__content {
+  flex: 1;
   text-align: left;
-  gap: 24px;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+.welcome__title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  margin-bottom: var(--space-8);
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.welcome__text {
+  font-size: var(--font-size-lg);
+  color: var(--color-gray-600);
+  line-height: 1.8;
+  margin-bottom: var(--space-6);
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
+.welcome__text:last-of-type {
+  margin-bottom: var(--space-10);
 }
 
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+.welcome__actions {
+  margin-top: var(--space-4);
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
+/* ---- Services Section ---- */
+.services {
+  padding: var(--space-20) 0;
+}
+
+.services__container {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+}
+
+/* ---- Partners Section ---- */
+.partners {
+  padding: var(--space-16) 0;
+}
+
+.partners__container {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  text-align: center;
+}
+
+.partners__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  margin-bottom: var(--space-10);
+}
+
+.partners__gridAlliances,
+.partners__gridTrust {
+  display: grid;
+  gap: var(--space-12);
+  justify-items: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  margin-top: var(--space-10);
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.partners__gridAlliances {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.partners__gridTrust {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: var(--space-12);
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+.partners__logoLink,
+.partners__logoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  transition: transform var(--transition-base);
+}
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+.partners__logoLink:hover,
+.partners__logoWrapper:hover {
+  transform: scale(1.05);
+}
+
+.partners__logoItem {
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: all var(--transition-base);
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.partners__logoLink:hover .partners__logoItem,
+.partners__logoWrapper:hover .partners__logoItem {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* Specific grid adjustments if needed, but sizes are now handled by containers */
+.partners__gridTrust {
+  margin-bottom: var(--space-12);
+}
+
+/* ---- Trust Section ---- */
+.trust {
+  padding: var(--space-16) 0;
+  text-align: center;
+}
+
+.trust__container {
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.trust__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  margin-bottom: var(--space-3);
+}
+
+.trust__subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-500);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-16) 0;
+    min-height: auto;
   }
 
-  .intro {
-    gap: 16px;
+  .hero__title {
+    font-size: var(--font-size-4xl);
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+  .hero__subtitle {
+    font-size: var(--font-size-base);
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .hero__actions {
+    flex-direction: column;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .partners__gridAlliances,
+  .partners__gridTrust {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    width: 100%;
+    max-width: none;
+  }
+
+  .partners__logoLink,
+  .partners__logoWrapper {
+    width: 100%;
+    height: 120px; /* Mas grande para legibilidad */
+    padding: var(--space-2);
+    overflow: hidden;
+  }
+
+  .partners__logoItem {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100px;
+    object-fit: contain;
+    opacity: 0.85; /* Mas visible por defecto en mobile */
+    filter: none; /* Sin escala de grises para mejor claridad movil */
+  }
+
+  .welcome {
+    padding: var(--space-16) 0;
+  }
+
+  .welcome__container {
+    flex-direction: column;
+    gap: var(--space-10);
+    text-align: center;
+  }
+
+  .welcome__content {
+    text-align: center;
+  }
+
+  .welcome__title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-6);
+  }
+
+  .welcome__text {
+    font-size: var(--font-size-base);
   }
 }

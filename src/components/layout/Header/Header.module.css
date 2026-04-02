@@ -1,0 +1,341 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background-color: transparent;
+    transition: all var(--transition-base);
+}
+
+.header--scrolled {
+    background-color: rgba(242, 242, 242, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(11, 13, 24, 0.06);
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: 5px var(--container-padding);
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+.header__logo--light {
+    color: var(--color-white);
+}
+
+.header__logoImage {
+    height: 80px;
+    width: auto;
+}
+
+/* ---- Desktop Navigation ---- */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.header__navItem {
+    position: relative;
+    padding: var(--space-4) 0;
+}
+
+.header__navLink {
+    position: relative;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-dark);
+    text-decoration: none;
+    padding: var(--space-2) 0;
+    transition: all var(--transition-fast);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.header__navArrow {
+    transition: transform var(--transition-base);
+}
+
+.header__navArrow--open {
+    transform: rotate(180deg);
+}
+
+.header__navLink:hover {
+    color: var(--color-accent);
+}
+
+.header__navLink--active {
+    color: var(--color-accent);
+}
+
+.header__navLink--active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: var(--border-radius-full);
+}
+
+/* ---- Dropdown Menu ---- */
+.header__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background-color: var(--color-white);
+    min-width: 200px;
+    padding: var(--space-2);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+    z-index: var(--z-dropdown);
+    display: flex;
+    flex-direction: column;
+}
+
+.header__dropdown--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.header__dropdownLink {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-dark);
+    text-decoration: none;
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-fast);
+}
+
+.header__dropdownLink:hover {
+    background-color: rgba(216, 82, 18, 0.05);
+    color: var(--color-accent);
+}
+
+.header__dropdownLink--active {
+    background-color: rgba(216, 82, 18, 0.1);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ---- Contact CTA Button ---- */
+.header__navLink--cta {
+    background-color: var(--color-accent);
+    color: var(--color-white) !important;
+    padding: var(--space-2) var(--space-6) !important;
+    border-radius: var(--border-radius-full);
+    font-weight: var(--font-weight-bold);
+    transition: all var(--transition-base) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.header__navLink--cta:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: var(--color-white) !important;
+}
+
+.header__navLink--cta::after {
+    display: none !important;
+}
+
+/* ---- Hamburger Button ---- */
+.header__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--space-2);
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 99999;
+}
+
+.header__hamburgerLine {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-dark);
+    border-radius: var(--border-radius-full);
+    transition: all var(--transition-base);
+}
+
+.header__hamburger--open .header__hamburgerLine:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.header__hamburger--open .header__hamburgerLine:nth-child(2) {
+    opacity: 0;
+}
+
+.header__hamburger--open .header__hamburgerLine:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ---- Mobile Menu ---- */
+.header__mobileMenu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #FFFFFF;
+    z-index: 99998;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+    padding: var(--space-8);
+}
+
+.header__mobileMenu--open {
+    transform: translateX(0);
+}
+
+.header__mobileNavItem {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header__mobileNavLink {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    background: none;
+    border: none;
+    padding: var(--space-2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.header__mobileNavLink:hover {
+    color: var(--color-accent);
+}
+
+.header__mobileNavLink--active {
+    color: var(--color-accent);
+}
+
+/* ---- Mobile Dropdown (Accordion) ---- */
+.header__mobileDropdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background-color: rgba(11, 13, 24, 0.02);
+    border-radius: var(--border-radius-lg);
+}
+
+.header__mobileDropdown--open {
+    max-height: 500px;
+    padding: var(--space-4) 0;
+    margin-top: var(--space-2);
+}
+
+.header__mobileDropdownLink {
+    font-size: var(--font-size-xl);
+    padding: var(--space-3);
+    color: var(--color-dark);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.header__mobileDropdownLink--active {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-bold);
+}
+
+/* ==========================================================
+   MOBILE / TABLET RESET — max-width: 991px
+   ==========================================================
+   On mobile the JS never applies .header--scrolled or
+   .header__logo--light, so these selectors below only need
+   to set the base .header to a solid white background.
+   ========================================================== */
+@media (max-width: 991px) {
+    .header {
+        background-color: #FFFFFF !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+        position: fixed !important;
+        top: 0 !important;
+        width: 100% !important;
+        z-index: 9999 !important;
+        transition: none !important;
+    }
+
+    /* Redundant safety: even if JS glitches, override scrolled */
+    .header--scrolled {
+        background-color: #FFFFFF !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .header__logo,
+    .header__logo--light {
+        color: var(--color-dark) !important;
+    }
+
+    .header__logoImage {
+        filter: none !important;
+        opacity: 1 !important;
+    }
+
+    .header__hamburgerLine {
+        background-color: var(--color-dark) !important;
+    }
+
+    .header__nav {
+        display: none !important;
+    }
+
+    .header__hamburger {
+        display: flex !important;
+    }
+
+    .header__mobileMenu {
+        display: flex !important;
+        background-color: #FFFFFF !important;
+    }
+}

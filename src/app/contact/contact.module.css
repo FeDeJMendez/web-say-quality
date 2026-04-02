@@ -1,0 +1,119 @@
+.contact__hero {
+    padding: var(--space-20) 0 var(--space-12);
+    text-align: center;
+}
+
+.contact__heroContainer {
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.contact__heroTitle {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-extrabold);
+    margin-bottom: var(--space-4);
+}
+
+/* ---- Form Section ---- */
+.contact__formSection {
+    padding: 0 0 var(--space-20);
+}
+
+.contact__formContainer {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.contact__form {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--space-10);
+    border: 1px solid rgba(11, 13, 24, 0.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.contact__formGroup {
+    margin-bottom: var(--space-6);
+}
+
+.contact__label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-dark);
+    margin-bottom: var(--space-2);
+}
+
+.contact__input,
+.contact__textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-base);
+    color: var(--color-dark);
+    background-color: var(--color-gray-100);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-md);
+    transition: border-color var(--transition-fast);
+    min-height: 44px;
+}
+
+.contact__input:focus,
+.contact__textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(216, 82, 18, 0.1);
+}
+
+.contact__textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact__error {
+    font-size: var(--font-size-xs);
+    color: #dc2626;
+    margin-top: var(--space-1);
+}
+
+/* Honeypot field — hidden from users */
+.contact__honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+/* ---- Status Messages ---- */
+.contact__success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    padding: var(--space-4);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    margin-top: var(--space-4);
+}
+
+.contact__errorMessage {
+    background-color: #fef2f2;
+    color: #991b1b;
+    padding: var(--space-4);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    margin-top: var(--space-4);
+}
+
+@media (max-width: 768px) {
+    .contact__heroTitle {
+        font-size: var(--font-size-3xl);
+    }
+
+    .contact__form {
+        padding: var(--space-6);
+    }
+}

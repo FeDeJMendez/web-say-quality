@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Say Quality Web
 
-## Getting Started
+Sitio web institucional y académico desarrollado para **Say Quality**,
+enfocado en la presentación de servicios, cursos y contacto con
+potenciales alumnos.
 
-First, run the development server:
+------------------------------------------------------------------------
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tecnologías utilizadas
+
+-   Next.js 14
+-   TypeScript
+-   React
+-   CSS Modules
+-   React Hook Form
+
+------------------------------------------------------------------------
+
+## Instalación y ejecución
+
+1.  Clonar el repositorio:
+
+``` bash
+git clone https://github.com/FeDeJMendez/web-say-quality.git
+cd web-say-quality
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2.  Instalar dependencias:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+``` bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3.  Ejecutar en entorno de desarrollo:
 
-## Learn More
+``` bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4.  Abrir en el navegador:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+------------------------------------------------------------------------
 
-## Deploy on Vercel
+## Build para producción
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Este proyecto está preparado para exportación estática (ideal para
+Hostinguer).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+``` bash
+npm run build
+```
+
+Luego:
+
+``` bash
+npm run export
+```
+
+Los archivos finales se generan en la carpeta:
+
+/out
+
+Estos archivos pueden subirse directamente a un hosting tradicional.
+
+------------------------------------------------------------------------
+
+## Formulario de contacto
+
+Actualmente implementado con FormSubmit:
+
+-   Permite envío de mensajes sin backend
+-   Compatible con hosting estático
+
+Futuro: 
+- Integración con base de datos (Supabase)
+- Envío de emails
+con Resend
+
+------------------------------------------------------------------------
+
+## Estructura del proyecto
+
+/app  
+/components  
+/public  
+/styles  
+/constants
+
+------------------------------------------------------------------------
+
+## Objetivo del proyecto
+
+-   Replicar y mejorar el sitio original
+-   Lograr paridad visual
+-   Preparar base escalable para:
+    -   Academia online
+    -   Gestión de alumnos
+    -   Integración de pagos
+
+------------------------------------------------------------------------
+
+## Deploy
+
+El proyecto está preparado para ser desplegado en:
+
+-   Hostinguer (hosting estático)
+-   Vercel (opcional)
+
+------------------------------------------------------------------------
+
+## Notas
+
+Este proyecto fue desarrollado con asistencia de herramientas de IA para
+acelerar el desarrollo, manteniendo control manual sobre arquitectura y
+decisiones técnicas.
+
+------------------------------------------------------------------------
+
+## Licencia
+
+Proyecto privado - Say Quality
